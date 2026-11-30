@@ -1,0 +1,17 @@
+/* Scoped to the Swagger UI distribution bundled with this app. */
+html[data-theme] .api-reference .swagger-ui { background: var(--canvas); color: var(--ink); font: inherit; }
+.api-reference .swagger-ui .wrapper { max-width: none; padding-inline: clamp(1rem, 3vw, 2rem); }
+.api-reference .swagger-ui .info { margin: 1.5rem 0; }
+html[data-theme] .api-reference .swagger-ui :is(.info .title, .opblock-tag, .opblock-summary-path, .opblock-summary-description, .opblock-section-header h4, .response-col_status, .parameter__name, .parameter__type, .model-title, h4, h5, label, th, td, p, li) { color: var(--ink); font-family: inherit; }
+html[data-theme] .api-reference .swagger-ui .info .title { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; letter-spacing: -.025em; }
+html[data-theme] .api-reference .swagger-ui :is(.opblock, section.models, .model-container, .scheme-container) { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: none; }
+html[data-theme] .api-reference .swagger-ui :is(.opblock-summary, .opblock-tag, .opblock-section-header, section.models h4) { border-color: var(--border); }
+html[data-theme] .api-reference .swagger-ui :is(.opblock-section-header, .model-box) { background: var(--raised); box-shadow: none; }
+html[data-theme] .api-reference .swagger-ui :is(.btn, select) { background: var(--surface); border: 1px solid var(--control); border-radius: var(--radius); color: var(--ink); box-shadow: none; font: inherit; }
+html[data-theme] .api-reference .swagger-ui .opblock-summary-method { border-radius: var(--radius); min-width: 3.75rem; text-shadow: none; }
+html[data-theme] .api-reference .swagger-ui .opblock-get .opblock-summary-method { background: light-dark(#dbeafe, #20374f); color: light-dark(#174477, #bfdbfe); }
+html[data-theme] .api-reference .swagger-ui .opblock-post .opblock-summary-method { background: light-dark(#def5e7, #1f3b2b); color: light-dark(#20553a, #b7efca); }
+html[data-theme] .api-reference .swagger-ui .opblock-delete .opblock-summary-method { background: var(--danger-surface); color: var(--danger); }
+html[data-theme] .api-reference .swagger-ui :is(.opblock-summary svg, .opblock-tag svg, .authorization__btn svg) { color: var(--muted); fill: currentColor; }
+.api-reference .swagger-ui :is(.highlight-code, .model-box, .table-container, .responses-inner) { min-width: 0; overflow-x: auto; }
+.api-reference .swagger-ui pre { max-width: 100%; overflow: auto; }

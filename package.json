@@ -1,0 +1,39 @@
+{
+  "name": "mailtest",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.15.0",
+  "scripts": {
+    "dev": "react-router dev",
+    "build": "react-router build",
+    "check": "react-router typegen && tsc --noEmit",
+    "deploy": "node scripts/deploy.mjs",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "test": "pnpm build && node scripts/test.mjs"
+  },
+  "dependencies": {
+    "@better-auth/mcp": "1.7.29",
+    "@better-auth/oauth-provider": "1.7.29",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "better-auth": "1.7.29",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.20",
+    "postal-mime": "^2.7.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "react-router": "^7",
+    "swagger-ui-dist": "^5",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.70.1",
+    "@cloudflare/workers-types": "^4",
+    "@react-router/dev": "^7",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.9",
+    "vite": "^7",
+    "wrangler": "^4"
+  }
+}

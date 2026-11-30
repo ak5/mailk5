@@ -1,0 +1,21 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+      - run: nice -n 10 pnpm install --frozen-lockfile
+      - run: nice -n 10 pnpm check
+      - run: nice -n 10 pnpm test
+      - run: nice -n 10 pnpm --filter @ak5/mailtest build
+      - run: nice -n 10 pnpm run deploy --dry-run
+        env:
+          MAILTEST_HOSTNAME: www.example.com
+          MAILTEST_D1_DATABASE_ID: 00000000-0000-0000-0000-000000000000

@@ -1,0 +1,14 @@
+tmp/
+/mise.local.toml
+/node_modules/
+**/node_modules/
+/.react-router/
+/dist/
+/.wrangler/
+/.dev.vars
+/wrangler.deploy.json
+/packages/sdk/dist/
+/build/
+/.env
+/.dev.vars.*
+!/.dev.vars.example
