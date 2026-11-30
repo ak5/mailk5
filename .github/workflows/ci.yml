@@ -14,7 +14,7 @@ jobs:
       - run: nice -n 10 pnpm install --frozen-lockfile
       - run: nice -n 10 pnpm check
       - run: nice -n 10 pnpm test
-      - run: nice -n 10 pnpm --filter @ak5/mailtest build
+      - run: nice -n 10 pnpm --filter @ak5/mailk5 build
       - run: nice -n 10 pnpm run deploy --dry-run
         env:
           MAILTEST_HOSTNAME: www.example.com

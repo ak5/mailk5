@@ -68,7 +68,7 @@ function result(data: unknown) {
 
 api.all("/mcp", async (c) => {
   const db = store(c.env.DB);
-  const server = new McpServer({ name: "mailtest", version: "0.1.0" });
+  const server = new McpServer({ name: "mailk5", version: "0.1.0" });
   server.registerTool("generate_email_address", {}, async () =>
     result({ address: generateAddress(c.env.MAILTEST_HOSTNAME) }));
   server.registerTool("list_inboxes", { inputSchema: { offset } }, async (input) =>

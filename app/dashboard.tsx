@@ -91,7 +91,7 @@ function Mutation({ intent, value, children }: { intent: string; value: string; 
 export default function Dashboard() {
   const model = useLoaderData<typeof loader>();
   const result = useActionData<typeof action>();
-  if (!model) return <main className="login"><h1>Mailtest</h1><Form reloadDocument method="post">
+  if (!model) return <main className="login"><h1>Mailk5</h1><Form reloadDocument method="post">
     <label>Admin password<input type="password" name="password" autoComplete="current-password" required/></label>
     <button className="primary" name="intent" value="login">Sign in</button>
     {result && <p role="alert">{result.error}</p>}
@@ -99,7 +99,7 @@ export default function Dashboard() {
   const { message } = model;
   return <div className="admin-shell">
     <aside className="admin-sidebar">
-      <Link className="admin-brand" reloadDocument to="/inboxes">Mailtest</Link>
+      <Link className="admin-brand" reloadDocument to="/inboxes">Mailk5</Link>
       <nav aria-label="Administration">
         {destinations.filter(({ id }) => id !== "agents" || model.agents).map(({ id, label }) =>
           <Link key={id} reloadDocument to={`/${id}`}

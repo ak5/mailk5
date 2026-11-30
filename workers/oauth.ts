@@ -103,7 +103,7 @@ export async function handleOAuth(request: Request, env: Env) {
   const fields = login
     ? '<label>Admin password <input type="password" name="password" autocomplete="current-password" required></label> <button class="primary">Sign in</button>'
     : '<button class="primary" name="approve" value="yes">Allow access</button> <button name="approve" value="no">Deny</button>';
-  return connectionPage(request, new Headers(), `<h1>Connect to Mailtest</h1>
+  return connectionPage(request, new Headers(), `<h1>Connect to Mailk5</h1>
     <p><strong>${name}</strong> is requesting full MCP access to all inboxes, including deleting messages and clearing inboxes.</p>
     ${form ? '<p role="alert">Could not continue. Check your password or restart the connection.</p>' : ''}
     <form method="post" action="${path}"><input type="hidden" name="oauth_query" value="${escapeHtml(query)}">${fields}</form>`,
@@ -115,7 +115,7 @@ function connectionPage(request: Request, headers: Headers, content: string, hea
   headers.set("Content-Type", "text/html; charset=UTF-8");
   headers.set("Content-Security-Policy", `default-src 'none'; style-src 'nonce-${nonce}'; frame-ancestors 'none'; form-action 'self'`);
   return new Response(`<!doctype html><html lang="en" data-theme="${readTheme(request)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Connect to Mailtest</title>${head}<style nonce="${nonce}">${dashboardStyles}</style></head>
+    <title>Connect to Mailk5</title>${head}<style nonce="${nonce}">${dashboardStyles}</style></head>
     <body><main class="login">${content}</main></body></html>`, { status, headers });
 }
 

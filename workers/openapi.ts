@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { filters, waitInput } from "../packages/sdk/src/index";
 
-const to = "0123456789abcdef0123456789abcdef@mailtest.example.com";
+const to = "0123456789abcdef0123456789abcdef@example.com";
 const message = {
   id: "e72d931a-09c0-49ac-9815-9cea077ab0e3", to, from: "sender@example.com",
   subject: "Verify your email", receivedAt: 1795976200000, expiresAt: 1796581000000,
@@ -40,8 +40,8 @@ const listReply = reply("Up to 50 messages, newest first", z.array(summary), [me
 
 export const openapi = {
   openapi: "3.1.0",
-  info: { title: "Mailtest API", version: "0.1.0", description: "Read and manage test email delivered to virtual inboxes." },
-  components: { securitySchemes: { bearerAuth: { type: "http", scheme: "bearer", description: "Use your Mailtest administrator secret." } } },
+  info: { title: "Mailk5 API", version: "0.1.0", description: "Read and manage test email delivered to virtual inboxes." },
+  components: { securitySchemes: { bearerAuth: { type: "http", scheme: "bearer", description: "Use your Mailk5 administrator secret." } } },
   security: [{ bearerAuth: [] }],
   paths: {
     "/api/health": { get: { summary: "Check service health", tags: ["Service"], security: [],

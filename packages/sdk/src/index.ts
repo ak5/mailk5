@@ -30,7 +30,7 @@ export interface Message {
   expiresAt: number;
 }
 
-export class Mailtest {
+export class Mailk5 {
   constructor(private readonly options: { apiKey: string; baseUrl: string }) {}
 
   generateAddress() {
@@ -47,7 +47,7 @@ export class Mailtest {
       body: JSON.stringify(waitInput.parse(input)),
       signal,
     });
-    if (!response.ok) throw new Error(`Mailtest wait failed (HTTP ${response.status})`);
+    if (!response.ok) throw new Error(`Mailk5 wait failed (HTTP ${response.status})`);
     return response.json() as Promise<Message>;
   }
 }

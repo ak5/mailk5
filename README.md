@@ -1,4 +1,4 @@
-# Mailtest
+# Mailk5
 
 Self-host an inbox for automated email tests on one Cloudflare Worker and one D1 database. View mail in the dashboard, retrieve it through REST, or connect a coding agent over MCP. The admin password and the REST and MCP bearer token are the same Worker secret and grant access to every inbox.
 
@@ -13,7 +13,7 @@ mise exec -- pnpm install
 
 ## Deploy in your Cloudflare account
 
-You need a Cloudflare account and a domain active in that account, such as `example.com` for `mailtest.example.com`.
+You need a Cloudflare account and a domain active in that account, such as `example.com` for `www.example.com`.
 
 1. Sign in and create a database:
 
@@ -56,6 +56,8 @@ For subsequent releases, run `mise exec -- pnpm run deploy` again. The optional 
 
 ## Local development
 
+Cloudflare uses `mailtest` as the Worker and D1 resource name. Use those names in Wrangler and Email Routing so deployments target the existing resources.
+
 Create an ignored `.dev.vars` file at the repo root with `MAILTEST_SECRET=local-only-password`, then run:
 
 ```sh
@@ -78,7 +80,7 @@ curl --fail-with-body "$MAILTEST_URL/api/messages/wait" \
   --data-binary '{"to":"anything@example.com","timeout":30000}'
 ```
 
-Build an installable SDK tarball with `pnpm --filter @ak5/mailtest pack` and install it in the project under test. Import `Mailtest` from `@ak5/mailtest` and construct it with `{ baseUrl, apiKey }`. Use `generateAddress()` and `waitForEmail({ to, timeout }, signal)`.
+Build an installable SDK tarball with `pnpm --filter @ak5/mailk5 pack` and install it in the project under test. Import `Mailk5` from `@ak5/mailk5` and construct it with `{ baseUrl, apiKey }`. Use `generateAddress()` and `waitForEmail({ to, timeout }, signal)`.
 
 ### Connect an agent with OAuth
 
@@ -89,19 +91,19 @@ mise exec -- pnpm exec wrangler secret put MAILTEST_OAUTH_SECRET --name mailtest
 mise exec -- pnpm run deploy
 ```
 
-Add Mailtest by URL. Replace the example hostname with yours:
+Add Mailk5 by URL. Replace the example hostname with yours:
 
 ```sh
-codex mcp add mailtest --url https://www.example.com/mcp
-codex mcp login mailtest
+codex mcp add mailk5 --url https://www.example.com/mcp
+codex mcp login mailk5
 ```
 
 ```sh
-claude mcp add --transport http mailtest https://www.example.com/mcp
-claude mcp login mailtest
+claude mcp add --transport http mailk5 https://www.example.com/mcp
+claude mcp login mailk5
 ```
 
-If you’re already signed in to the dashboard in that browser, Mailtest takes you straight to approval. Otherwise, enter the dashboard password and approve the connection. The client stores and refreshes OAuth tokens. If you previously configured Mailtest with a bearer header or token environment variable, remove that configuration before adding it by URL. **Connected agents** in the dashboard lets you disconnect an approved OAuth client.
+If you’re already signed in to the dashboard in that browser, Mailk5 takes you straight to approval. Otherwise, enter the dashboard password and approve the connection. The client stores and refreshes OAuth tokens. If you previously configured Mailk5 with a bearer header or token environment variable, remove that configuration before adding it by URL. **Connected agents** in the dashboard lets you disconnect an approved OAuth client.
 
 Existing headless MCP clients can still send `Authorization: Bearer <MAILTEST_SECRET>`. REST and the SDK use this same bearer credential. Both MCP methods grant access to every inbox, including delete operations.
 

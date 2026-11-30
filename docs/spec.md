@@ -1,4 +1,4 @@
-# Mailtest — Personal Email Testing Infrastructure
+# Mailk5 — Personal Email Testing Infrastructure
 
 ## 1. Objective
 
@@ -117,7 +117,7 @@ Provide a lightweight TypeScript SDK.
 Example usage:
 
 ```ts
-const mail = new Mailtest({
+const mail = new Mailk5({
   baseUrl: process.env.MAILTEST_URL,
   apiKey: process.env.MAILTEST_SECRET,
 });
@@ -221,8 +221,8 @@ Dashboard sessions expire and are invalidated by Worker-secret rotation.
 
 Support two independent workflows:
 
-1. Local application sends real emails through its configured email provider to Mailtest.
-2. Local Mailtest development uses simulated email events and local D1.
+1. Local application sends real emails through its configured email provider to Mailk5.
+2. Local Mailk5 development uses simulated email events and local D1.
 
 The application under test does not need to be publicly accessible.
 

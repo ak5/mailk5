@@ -53,7 +53,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const dark = theme === "dark" || (theme === "system" && systemDark === true);
   return <html lang="en" data-theme={theme} className={dark ? "dark-mode" : undefined}>
     <head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-      <title>Mailtest</title><Meta/><Links/>
+      <title>Mailk5</title><Meta/><Links/>
     </head>
     <body><ThemeContext.Provider value={{ theme, ready: systemDark !== null, select }}>{children}</ThemeContext.Provider><ScrollRestoration/><Scripts/></body>
   </html>;
